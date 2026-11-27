@@ -23,6 +23,13 @@
 - Lint: `npm run lint`
 - テスト: 未導入
 
+## デプロイ（GitHub Pages）
+
+- `main` へのプッシュで `.github/workflows/deploy.yml` が動き、lint → build → GitHub Pages へ自動デプロイされる
+- 公開URL: https://nqk16466-sketch.github.io/task-board/
+- `vite.config.js` の `base: '/task-board/'` はリポジトリ名と一致させる必要がある（リポジトリ名を変えたら合わせて変更する）
+- アセットの参照は `/` 始まりの絶対パスを直書きせず、`import` するか `public/` に置いて Vite に解決させる
+
 ## ディレクトリ構成
 
 ```
