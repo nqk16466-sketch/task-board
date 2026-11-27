@@ -1,9 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import TaskForm from './components/TaskForm.jsx'
 import TaskItem from './components/TaskItem.jsx'
 
+const STORAGE_KEY = 'task-board.tasks'
+
+function loadTasks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
+
 function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(loadTasks)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+    } catch {
+      // 容量超過やプライベートモードなどで保存できない場合は無視する
+    }
+  }, [tasks])
 
   const addTask = (title) => {
     setTasks((prev) => [
