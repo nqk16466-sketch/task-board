@@ -10,10 +10,14 @@
 
 ## 技術スタック
 
-- React 19（JavaScript / JSX）
-- Vite（開発サーバー・ビルド）
-- oxlint（Lint）
+- React 19（JavaScript / JSX、TypeScript は未使用）
+- Vite 8（開発サーバー・ビルド、`@vitejs/plugin-react`）
+- oxlint（Lint、設定は `.oxlintrc.json`）
+- スタイル: 素の CSS（`src/index.css` に集約。CSS フレームワーク・CSS-in-JS は未使用）
+- 状態管理: React の `useState` / `useEffect` のみ（外部ライブラリなし）
+- データ保存: ブラウザの localStorage
 - パッケージマネージャー: npm
+- ホスティング: GitHub Pages（GitHub Actions でデプロイ）
 
 ## よく使うコマンド
 
@@ -48,6 +52,27 @@ src/
 - 変更は依頼された範囲に留め、無関係なリファクタリングは行わない
 - テストがある場合は、変更後にテストを実行して通ることを確認する
 
+## コンポーネントの命名規約
+
+既存コード（`App.jsx`、`TaskForm.jsx`、`TaskItem.jsx`）の書き方に合わせる。
+
+- **コンポーネント名・ファイル名:** PascalCase で、ファイル名とコンポーネント名を一致させる（例: `TaskItem.jsx` → `function TaskItem`）
+  - タスク関連の部品は `Task` を接頭辞にする（`TaskForm`、`TaskItem` など）
+- **配置:** `App` 以外の部品は `src/components/` に置く。1ファイル1コンポーネント
+- **定義と export:** `function` 宣言で定義し、ファイル末尾で `export default` する
+- **拡張子:** JSX を含むファイルは `.jsx`。import 時も拡張子まで書く（例: `import TaskForm from './components/TaskForm.jsx'`）
+- **props:**
+  - 親から受け取るイベント用の関数は `on` + 動詞（`onAdd`、`onToggle`、`onDelete`）
+  - データは名詞で渡す（例: `task`）
+- **関数名:**
+  - コンポーネント内のイベントハンドラは `handle` + 対象（`handleSubmit`）
+  - 状態を更新する関数は 動詞 + 名詞（`addTask`、`toggleTask`、`deleteTask`）
+- **state:** `[値, set値]` の形にする（`[tasks, setTasks]`、`[title, setTitle]`）
+- **定数:** モジュール直下の定数は UPPER_SNAKE_CASE（`STORAGE_KEY`）
+- **localStorage のキー:** `task-board.` を接頭辞にする（`task-board.tasks`）
+- **CSS クラス名:** kebab-case（`task-item`、`delete-button`）。状態は追加クラスで表す（`task-item completed`）
+- **UI の文言:** 日本語。アイコンだけのボタンなど、見た目で意味が伝わらない要素には `aria-label` を付ける
+
 ## Git 運用ルール
 
 - **コードを変更したら、そのたびにコミットして GitHub にプッシュする。**
@@ -58,8 +83,3 @@ src/
 - `.env`、認証情報、APIキーなどの秘密情報は絶対にコミットしない（`.gitignore` に追加する）
 - `git push --force` や `git reset --hard` など履歴を破壊する操作は、ユーザーの明示的な指示がない限り行わない
 - プッシュに失敗した場合（コンフリクト、認証エラーなど）は、勝手に強制解決せずユーザーに報告する
-
-
-## デプロイ先
-https://nqk16466-sketch.github.io/task-board/
-また、現在のプロジェクト内容をもとに、技術スタックとコンポーネントの命名規約も追記してください。
